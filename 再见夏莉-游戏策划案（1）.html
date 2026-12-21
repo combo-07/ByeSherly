@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再见夏莉 · 游戏策划案｜课题项目提案</title>
+<meta name="description" content="再见夏莉：一份关于初恋、回避与接受的叙事解谜游戏策划案">
+<style>
+:root{
+  --bg:#0a0f1e; --bg2:#111a2f; --ink:#e9edf8; --muted:#98a4c1;
+  --gold:#e3c389; --gold-dim:rgba(227,195,137,.22);
+  --pink:#f0b6c6; --card:rgba(255,255,255,.038); --line:rgba(227,195,137,.16);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.95;letter-spacing:.015em;
+  background-image:
+    radial-gradient(1px 1px at 12% 8%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 28% 22%,rgba(255,255,255,.35),transparent),
+    radial-gradient(1.5px 1.5px at 47% 6%,rgba(227,195,137,.5),transparent),
+    radial-gradient(1px 1px at 68% 18%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 84% 9%,rgba(240,182,198,.45),transparent),
+    radial-gradient(1px 1px at 92% 31%,rgba(255,255,255,.3),transparent),
+    radial-gradient(900px 620px at 78% -8%,rgba(227,195,137,.07),transparent 70%),
+    radial-gradient(1100px 800px at 5% 22%,rgba(120,140,220,.09),transparent 70%),
+    linear-gradient(180deg,#0a0f1e 0%,#0d1426 45%,#0a1020 100%);
+  background-attachment:fixed;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 10px rgba(227,195,137,.6)}
+.wrap{display:flex;max-width:1500px;margin:0 auto}
+/* ---------- sidebar ---------- */
+aside{width:262px;flex:0 0 262px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:38px 22px 40px 30px;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(10,15,30,.85),rgba(10,15,30,.55));backdrop-filter:blur(6px)}
+aside::-webkit-scrollbar{width:5px}aside::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:4px}
+.brand{font-family:var(--serif);font-size:19px;color:var(--gold);letter-spacing:.12em;margin-bottom:4px}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.22em;margin-bottom:30px}
+.nav-label{font-size:10px;letter-spacing:.28em;color:var(--gold);opacity:.75;margin:0 0 14px}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:12.5px;line-height:1.45;
+  padding:5px 10px 5px 13px;border-left:1px solid rgba(227,195,137,.14);transition:.2s}
+nav a:hover{color:var(--ink);border-left-color:var(--gold)}
+nav a.active{color:var(--gold);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(227,195,137,.09),transparent)}
+nav a.vol{color:var(--ink);font-family:var(--serif);font-size:14px;letter-spacing:.06em;margin-top:11px;
+  border-left-color:rgba(227,195,137,.4)}
+nav a.sub{padding-left:26px;font-size:12px}
+.side-foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.9}
+.tools{position:fixed;right:26px;bottom:26px;display:flex;flex-direction:column;gap:8px;z-index:50}
+.tools button{cursor:pointer;border:1px solid var(--gold-dim);background:rgba(12,18,34,.9);color:var(--gold);
+  width:40px;height:40px;border-radius:50%;font-size:14px;transition:.2s;backdrop-filter:blur(4px)}
+.tools button:hover{background:rgba(227,195,137,.14);transform:translateY(-2px)}
+/* ---------- main ---------- */
+main{flex:1;min-width:0;padding:0 6% 120px;max-width:1000px;margin:0 auto}
+.hero{padding:110px 0 74px;border-bottom:1px solid var(--line);position:relative}
+.hero .eyebrow{font-size:11px;letter-spacing:.4em;color:var(--gold);opacity:.85;margin-bottom:26px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,66px);
+  letter-spacing:.14em;margin:0 0 18px;line-height:1.25;
+  background:linear-gradient(120deg,#fff 10%,var(--gold) 55%,var(--pink) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--serif);font-size:17px;color:var(--muted);letter-spacing:.16em;margin-bottom:36px}
+.hero .thesis{max-width:660px;font-family:var(--serif);font-size:19px;line-height:2.05;
+  color:var(--ink);border-left:2px solid var(--gold);padding:6px 0 6px 24px;margin-bottom:38px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{font-size:11.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:2px;padding:6px 13px;background:rgba(227,195,137,.04)}
+.tag.pink{color:var(--pink);border-color:rgba(240,182,198,.25);background:rgba(240,182,198,.04)}
+.meta-strip{display:flex;flex-wrap:wrap;gap:36px;margin:46px 0 0}
+.meta-strip div{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.meta-strip b{display:block;font-family:var(--serif);font-size:27px;color:var(--gold);font-weight:400;letter-spacing:.05em}
+.creed{margin:52px 0 0;padding:26px 30px;border:1px solid var(--gold-dim);
+  background:linear-gradient(100deg,rgba(227,195,137,.09),rgba(240,182,198,.035));position:relative}
+.creed::before{content:"设计纲领";position:absolute;top:-10px;left:24px;background:var(--bg2);
+  padding:0 12px;font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.creed p{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:.06em;text-align:center}
+/* ---------- volume ---------- */
+.vol-section{margin-top:96px;scroll-margin-top:30px}
+.vol-head{display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--gold-dim);
+  padding-bottom:16px;margin-bottom:12px}
+.vol-head .num{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--gold);opacity:.8}
+.vol-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.16em}
+.vol-head .en{margin-left:auto;font-size:10.5px;color:var(--muted);letter-spacing:.24em}
+/* ---------- chapter ---------- */
+.chapter{margin:0 0 60px;scroll-margin-top:24px}
+.ch-head{display:flex;align-items:baseline;gap:16px;margin:56px 0 22px}
+.ch-head .ch-no{font-size:11px;letter-spacing:.2em;color:var(--gold);opacity:.75;flex:0 0 auto}
+.ch-head h3{margin:0;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.1em}
+.ch-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+p{margin:0 0 14px}
+.place{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;
+  color:var(--gold);border:1px solid var(--gold-dim);border-radius:2px;padding:4px 12px;margin:0 0 20px}
+.place::before{content:"◇";font-size:11px}
+ul.bullets{list-style:none;padding:0;margin:0 0 18px}
+ul.bullets li{position:relative;padding:4px 0 4px 22px;color:#d3daf0;font-size:14.5px}
+ul.bullets li::before{content:"";position:absolute;left:4px;top:17px;width:5px;height:5px;
+  border:1px solid var(--gold);transform:rotate(45deg)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 20px}
+ol.steps li{counter-increment:s;position:relative;padding:7px 0 7px 42px;color:#d3daf0;font-size:14.5px;
+  border-bottom:1px dashed rgba(227,195,137,.1)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;
+  font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.06em}
+.quote-group{margin:18px 0 24px;padding:14px 22px;border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,rgba(227,195,137,.065),transparent 80%)}
+.quote-group p{font-family:var(--serif);font-size:16px;line-height:2;color:#f0e6d2;margin:0 0 4px;letter-spacing:.04em}
+.quote-group p:last-child{margin-bottom:0}
+.h3{border-bottom:1px dashed var(--gold-dim);padding-bottom:8px;margin:34px 0 16px;
+  font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:.1em;color:var(--gold)}
+/* ---------- mechanism ---------- */
+.mech{border:1px solid var(--gold-dim);background:var(--card);padding:0 26px 20px;margin:30px 0;
+  position:relative;scroll-margin-top:24px}
+.mech::before{content:"";position:absolute;top:-1px;left:-1px;width:26px;height:26px;
+  border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.mech-head{display:flex;align-items:center;gap:14px;padding:20px 0 12px;border-bottom:1px solid rgba(227,195,137,.12);margin-bottom:18px}
+.badge{font-size:10.5px;letter-spacing:.2em;color:var(--bg);background:var(--gold);padding:4px 10px;border-radius:2px;flex:0 0 auto}
+.mech-head h4{margin:0;font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.1em}
+.mech .label{font-size:11px;letter-spacing:.2em;color:var(--pink);opacity:.85;margin:18px 0 8px}
+/* ---------- ref note ---------- */
+.ref-note{border:1px dashed rgba(240,182,198,.32);background:rgba(240,182,198,.045);
+  padding:14px 18px;margin:0 0 20px;font-size:13px;color:#cfc3d0;line-height:1.85}
+.ref-note b{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--pink);font-weight:400;margin-bottom:6px}
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;margin:26px 0 34px;border:1px solid var(--gold-dim)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+th{background:rgba(227,195,137,.13);color:var(--gold);font-weight:400;letter-spacing:.14em;
+  text-align:left;padding:13px 16px;border-bottom:1px solid var(--gold-dim);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid rgba(227,195,137,.09);color:#d3daf0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(227,195,137,.045)}
+td:first-child{color:var(--pink);font-family:var(--serif);font-size:15px;white-space:nowrap}
+/* ---------- flow ---------- */
+.flow{margin:22px 0 34px;padding-left:6px}
+.flow .node{position:relative;padding:9px 0 9px 30px;font-size:14.5px;color:#d8dfef}
+.flow .node::before{content:"";position:absolute;left:5px;top:19px;width:7px;height:7px;
+  border:1px solid var(--gold);border-radius:50%}
+.flow .node::after{content:"";position:absolute;left:8px;top:29px;height:calc(100% - 12px);
+  width:1px;background:linear-gradient(180deg,var(--gold-dim),rgba(227,195,137,.05))}
+.flow .node:last-child::after{display:none}
+.flow .node:last-child::before{background:var(--gold);box-shadow:0 0 10px rgba(227,195,137,.7)}
+.flow .arrow{display:none}
+/* ---------- notes ---------- */
+.notes{margin-top:60px;padding:24px 26px;border-top:1px solid var(--line);background:rgba(255,255,255,.018)}
+.notes .nt{font-size:11px;letter-spacing:.24em;color:var(--gold);margin-bottom:14px}
+.notes ul.bullets li{font-size:12.5px;color:var(--muted)}
+footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);letter-spacing:.1em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1100px){
+  aside{display:none}
+  main{padding:0 7% 100px}
+  .hero{padding-top:70px}
+}
+@media print{
+  :root{--bg:#fff;--ink:#1a1a1a;--muted:#555;--gold:#8a6a2f;--gold-dim:rgba(138,106,47,.4);
+        --pink:#8a4a5c;--card:#fff;--line:#ddd}
+  body{background:#fff!important;color:#111;font-size:11pt;line-height:1.7}
+  aside,.tools,#progress{display:none!important}
+  main{padding:0;max-width:none}
+  .hero{padding:20px 0 30px}
+  .hero h1{color:#8a6a2f;-webkit-text-fill-color:#8a6a2f;background:none;font-size:32pt}
+  .hero .thesis,.creed,.mech,.quote-group,.ref-note,.tbl-wrap{background:#fff!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .vol-section{page-break-before:always;margin-top:0}
+  .vol-section:first-of-type{page-break-before:auto}
+  .chapter,.mech,table,.flow{page-break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+<aside>
+  <div class="brand">再见夏莉</div>
+  <div class="brand-sub">GAME DESIGN PROPOSAL</div>
+  <div class="nav-label">目录 / CONTENTS</div>
+  <nav><a class="vol" href="#vol1">卷一　世界与角色</a><a class="sub" href="#ch1-1">世界与地点</a><a class="sub" href="#ch1-2">主要角色</a><a class="vol" href="#vol2">卷二　相处期：序章至告白</a><a class="sub" href="#ch2-1">序章：月光车</a><a class="sub" href="#ch2-2">第一章：月台</a><a class="sub" href="#ch2-3">第二章：一起走</a><a class="sub" href="#ch2-4">第三章：回声洞</a><a class="sub" href="#ch2-5">第四章：琥珀天空</a><a class="sub" href="#ch2-6">第五章：樱花树</a><a class="sub" href="#ch2-7">第六章：正式告白</a><a class="sub" href="#ch2-8">告白场景</a><a class="vol" href="#vol3">卷三　并肩期</a><a class="sub" href="#ch3-1">恋爱阶段：与凯特并肩战斗</a><a class="vol" href="#vol4">卷四　崩解期</a><a class="sub" href="#ch4-1">裂缝开始：缺眼猫摆件</a><a class="sub" href="#ch4-2">第一次失约：凯特开始动摇</a><a class="sub" href="#ch4-3">第一个怪物：独眼猫</a><a class="vol" href="#vol5">卷五　五怪面对期</a><a class="sub" href="#ch5-1">独眼猫 Boss 关卡</a><a class="sub" href="#ch5-2">第二个怪物：“等”</a><a class="sub" href="#ch5-3">第三个怪物：无声树</a><a class="sub" href="#ch5-4">第四个怪物：礼盒</a><a class="sub" href="#ch5-5">第五个怪物：大狗玩偶</a><a class="vol" href="#vol6">卷六　海底与结局</a><a class="sub" href="#ch6-1">神秘怪兽</a><a class="sub" href="#ch6-2">最终结局：花树开放，但不是复合</a><a class="vol" href="#vol7">附录　最终闭环</a><a class="sub" href="#mechanism-table">五怪机制对照表</a></nav>
+  <div class="side-foot">纯幻想梦境世界<br>叙事与机制同源设计<br>课题项目提案 · 评审用</div>
+</aside>
+<main>
+  <header class="hero">
+    <div class="eyebrow">课 题 项 目 提 案 · GAME DESIGN DOCUMENT</div>
+    <h1>再见夏莉</h1>
+    <div class="sub">游戏策划案 · 叙事与机制设计</div>
+    <div class="thesis">花铃并不是普通任务道具，它代表：<br>这段关系中所有没有被好好说出口的心意。</div>
+    <div class="tags">
+      <span class="tag">纯幻想梦境世界</span><span class="tag">叙事解谜</span>
+      <span class="tag pink">五只核心怪物</span><span class="tag">反修复结局</span>
+      <span class="tag">花铃 / 花晶 / 碎片</span>
+    </div>
+    <div class="meta-strip">
+      <div><b>07</b>卷与附录</div><div><b>21</b>章节</div>
+      <div><b>05</b>核心怪物</div><div><b>05</b>花铃碎片</div>
+    </div>
+    <div class="creed"><p>每打败一只怪物，主角就少逃避一件具体的事。</p></div>
+  </header>
+  <section class="vol-section reveal" id="vol1"><div class="vol-head"><span class="num">VOL. 01</span><h2>世界与角色</h2><span class="en">PART I · WORLD &amp; CHARACTERS</span></div><section class="chapter" id="ch1-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>世界与地点</h3></div><div class="place">地点 · </div><ul class="bullets"><li>月光车</li><li>月台</li><li>粉色森林</li><li>回声洞</li><li>琥珀天空</li><li>樱花树</li><li>黑森林</li><li>冰岛</li><li>海底</li><li>远方海岸</li></ul><p>这些地点不是现实地点的幻想版，而是一个独立存在的梦境世界。</p><div class="h3">世界规则</div><p>花树精灵守护一棵樱花树。</p><p>樱花树有一朵始终没有开放的“最后一朵花”。只有找回被黑森林吞走的“花铃”，最后一朵花才会开放。</p><p>花树精灵无法离开花树太远，所以她请求主角去寻找花铃。</p><p>花铃并不是普通任务道具，它代表：</p><div class="quote-group"><p>这段关系中所有没有被好好说出口的心意。</p></div></section><section class="chapter" id="ch1-2"><div class="ch-head"><span class="ch-no">CH. 02</span><h3>主要角色</h3></div><div class="h3">1. 主角</div><p>初始状态：</p><ul class="bullets"><li>对被喜欢感到惊喜；</li><li>不知道如何回应一份认真准备的爱；</li><li>害怕让对方失望；</li><li>感觉到关系出现变化，却总希望事情自己恢复。</li></ul><p>他的成长不是变得完美，而是学会：</p><div class="quote-group"><p>承认自己做错过，也承认自己当时确实有做不到的地方。</p></div><div class="h3">2. 夏莉—花树精灵</div><p>她是初恋的梦境化身。</p><p>她代表：</p><ul class="bullets"><li>最初的心动；</li><li>被认真对待的快乐；</li><li>主动靠近；</li><li>对共同时间的珍惜；</li><li>后来逐渐积累的疲惫和失望。</li></ul><p>她不是等待主角拯救的公主，也不是必须被追回的人。</p><div class="h3">3. 凯特</div><p>他是花树精灵的保镖。</p><p>他最初戴着海盗眼罩，拥有完整的两只眼睛，眼罩只是装饰。</p><p>他负责保护：</p><ul class="bullets"><li>花树；</li><li>花树精灵；</li><li>花树精灵不愿直接表达的边界。</li></ul><p>他会提醒主角：</p><div class="quote-group"><p>“她说没关系，不代表你可以真的当作没关系。”</p></div><div class="h3">4. 核心怪物</div><ul class="bullets"><li>独眼猫</li><li>“等”</li><li>无声树</li><li>礼盒</li><li>大狗玩偶</li></ul></section></section><section class="vol-section reveal" id="vol2"><div class="vol-head"><span class="num">VOL. 02</span><h2>相处期：序章至告白</h2><span class="en">PART II · GETTING CLOSER</span></div><section class="chapter" id="ch2-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>序章：月光车</h3></div><p>主角在一辆行驶于云海和星空之间的月光车上醒来。</p><p>车厢里，凯特和夏莉坐在一起。</p><p>夏莉不认识主角，凯特则一直观察他。</p><p>主角很喜欢她，在车厢里显得非常紧张：</p><ul class="bullets"><li>反复摸自己的头发；</li><li>扶住月光车的栏杆；</li><li>碰到身边的箱子；</li><li>说话前不断犹豫。</li></ul><p>花树精灵先问：</p><div class="quote-group"><p>“你叫什么名字？”</p></div><p>主角回答后，发现自己其实早就听过她的名字。</p><p>他有些兴奋地说：</p><div class="quote-group"><p>“我知道你的名字。”</p></div><p>“你是夏莉 对吧？”</p><p>花树精灵感到惊喜，两人的名字在车窗上形成短暂的星光。</p><p>这是游戏里的第一个互动机制：</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：交换名字</h4></div><p>玩家需要控制主角：</p><ol class="steps"><li>从车厢后方走到花树精灵面前；</li><li>选择是否停留；</li><li>面对她说出自己的名字；</li><li>接住她递来的星光。</li></ol><p>如果玩家一直躲在角落，星光不会出现，月光车也不会到达下一站。</p><p>这里的玩法表达的是：</p><div class="quote-group"><p>关系的开始，必须有人先走近一步。</p></div></div></section><section class="chapter" id="ch2-2"><div class="ch-head"><span class="ch-no">CH. 02</span><h3>第一章：月台</h3></div><div class="place">地点 · 月台</div><p>月光车停在一座悬浮在海上的月台。</p><p>主角和花树精灵开始反复相遇：</p><ul class="bullets"><li>她站在主角经常经过的桥上；</li><li>她在月光车开走后仍然没有离开；</li><li>她有时假装只是碰巧经过；</li><li>主角后来发现，她其实一直在等自己。</li></ul><p>凯特一开始对主角保持警惕。</p><p>他会挡在花树精灵前面说：</p><div class="quote-group"><p>“你可以和她说话。”</p><p>“但别让她一直等你。”</p></div><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：路线与等待</h4></div><p>月台有三条路：</p><ul class="bullets"><li>主角常走的路；</li><li>花树精灵常走的路；</li><li>两人会相遇的路。</li></ul><p>玩家第一次经过时，无法确定相遇是巧合还是安排。</p><p>探索几次后，玩家会发现：</p><ul class="bullets"><li>花树精灵留下的花瓣；</li><li>她等待过的脚印；</li><li>月光车已经离开却仍亮着的灯。</li></ul><p>玩家最终主动邀请她一起走。</p><p>这会让一条原本断开的桥连接起来。</p></div></section><section class="chapter" id="ch2-3"><div class="ch-head"><span class="ch-no">CH. 03</span><h3>第二章：一起走</h3></div><div class="place">地点 · 月光车</div><p>花树精灵开始和主角一起乘坐月光车。</p><p>月光车会准时开走，但玩家可以和花树精灵一起等待，让它在某些月台多停留一会儿。</p><p>两人会：</p><ul class="bullets"><li>看云海；</li><li>看月光从海面升起来；</li><li>分享喜欢的东西；</li><li>一起等待远方的船灯；</li><li>让原本应该结束的旅程延长。</li></ul><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：让时间慢下来</h4></div><p>玩家可以选择：</p><ul class="bullets"><li>立即登车；</li><li>留在月台；</li><li>和花树精灵聊天；</li><li>一起观察远处的天空。</li></ul><p>如果玩家总是急着走，花树精灵会说：</p><div class="quote-group"><p>“你总是急着去下一个地方。”</p></div><p>如果玩家愿意停留，她会说：</p><div class="quote-group"><p>“这样好像时间变慢了。”</p></div><p>这不是收集好感度，而是让玩家亲自体会：</p><div class="quote-group"><p>关系中的重要时刻，往往不是发生了什么，而是两个人愿意一起多停留一会儿。</p></div></div></section><section class="chapter" id="ch2-4"><div class="ch-head"><span class="ch-no">CH. 04</span><h3>第三章：回声洞</h3></div><div class="place">地点 · 回声洞</div><p>洞窟里有一把由树根和星光组成的吉他。</p><p>主角弹奏，花树精灵坐在旁边陪他。</p><p>她问：</p><div class="quote-group"><p>“拨片要怎么用？”</p></div><p>主角演示拨片的动作，并用两道星光组成一个心形。</p><p>花树精灵也模仿他。</p><p>两颗光心在空中碰到一起，回声洞深处的花门打开。</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：共同节奏</h4></div><p>玩家需要弹奏简单旋律。</p><p>花树精灵会根据主角的节奏回应：</p><ul class="bullets"><li>主角弹得稳定，她会慢慢加入；</li><li>主角弹错，她也故意弹错；</li><li>主角停下来，她不会催促；</li><li>两人的节奏一致时，洞穴会延伸出新的道路。</li></ul><p>这个阶段不需要战斗。</p><p>它表现的是：</p><div class="quote-group"><p>两个人可以长时间待在一起，即使没有发生大事，陪伴本身也足够。</p></div></div></section><section class="chapter" id="ch2-5"><div class="ch-head"><span class="ch-no">CH. 05</span><h3>第四章：琥珀天空</h3></div><div class="place">地点 · 琥珀天空</div><p>这里的天空永远停在金色的傍晚。</p><p>花树精灵告诉主角：</p><div class="quote-group"><p>“你总说时间过得太快。”</p><p>“那今天就让它慢一点。”</p></div><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：寻找慢下来的东西</h4></div><p>玩家需要在琥珀天空中找到：</p><ul class="bullets"><li>停在半空的花瓣；</li><li>没有落下的雨滴；</li><li>凝固在天空中的夕光。</li></ul><p>这些东西只有在玩家停止移动、认真观察时才会出现。</p><p>如果玩家一直奔跑，就什么也看不见。</p><p>这一章结束时，花树精灵会送给主角一个小小的“星环”。</p><p>她说：</p><div class="quote-group"><p>“以后时间走得很快的时候，就记得我们今天在这里。”</p></div></div></section><section class="chapter" id="ch2-6"><div class="ch-head"><span class="ch-no">CH. 06</span><h3>第五章：樱花树</h3></div><div class="place">地点 · 樱花树</div><p>樱花树还没有完全开放。</p><p>主角和花树精灵在花树下散步。</p><p>主角想拥抱她，但不知道该怎么定义两人的关系。</p><p>他往前走一步，又停下来。</p><p>花树精灵也向前一步，然后轻轻后退，问：</p><div class="quote-group"><p>“那这样……我们是什么关系？”</p></div><p>主角没有回答。</p><p>月光车从樱花树后经过，风吹落一阵花瓣，两人暂时分开。</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：没有答案的对话</h4></div><p>玩家可以控制主角：</p><ul class="bullets"><li>伸手；</li><li>后退；</li><li>说“我不知道”；</li><li>保持沉默。</li></ul><p>无论玩家选择什么，花树精灵都会暂时离开。</p><p>这不是失败，而是表现：</p><div class="quote-group"><p>他们已经靠近了，但主角还没有准备好给这段关系一个清楚的名字。</p></div></div></section><section class="chapter" id="ch2-7"><div class="ch-head"><span class="ch-no">CH. 07</span><h3>第六章：正式告白</h3></div><p>主角决定准备一束花，正式向花树精灵表白。</p><p>他需要在粉色森林中找到一颗会开放的花种。</p><p>玩家要完成：</p><ol class="steps"><li>找到花种；</li><li>在粉色森林照料它；</li><li>等它长成花束；</li><li>把花送到樱花树。</li></ol><p>花束可以自己移动，也可以由风送过去。</p><p>为了体现主角的急躁，花束在运输过程中会遇到两种选择：</p><ul class="bullets"><li>慢慢等待花朵稳定；</li><li>抱着花束快速穿过风场。</li></ul><p>如果玩家选择急着赶路，花瓣会不断掉落。</p><p>如果玩家选择等待，花束会完整开放。</p></section><section class="chapter" id="ch2-8"><div class="ch-head"><span class="ch-no">CH. 08</span><h3>告白场景</h3></div><p>花树精灵站在樱花树下。</p><p>主角先递给她一颗金色糖果。</p><p>她说：</p><div class="quote-group"><p>“谢谢。”</p></div><p>主角又说：</p><div class="quote-group"><p>“等等。你看后面，是凯特吗？”</p></div><p>他让她转过身，再把花束藏到身后。</p><p>她转回来，看见花束。</p><p>主角说：</p><div class="quote-group"><p>“我喜欢你。”</p></div><p>花树精灵故意说：</p><div class="quote-group"><p>“我听不见。”</p></div><p>主角再次说：</p><div class="quote-group"><p>“我喜欢你。”</p></div><p>她仍然笑着：</p><div class="quote-group"><p>“还是听不见，再大声一点。”</p></div><p>主角靠近她：</p><div class="quote-group"><p>“我喜欢你！”</p></div><p>她回答：</p><div class="quote-group"><p>“我也喜欢你！”</p></div><p>樱花树开放。</p><p>凯特在远处确认花树安全，第一次真正认可主角。</p><p>他会说：</p><div class="quote-group"><p>“好吧。”</p><p>“暂时允许你站在她身边。”</p></div></section></section><section class="vol-section reveal" id="vol3"><div class="vol-head"><span class="num">VOL. 03</span><h2>并肩期</h2><span class="en">PART III · SIDE BY SIDE</span></div><section class="chapter" id="ch3-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>恋爱阶段：与凯特并肩战斗</h3></div><p>告白成功后，黑森林开始出现黑色藤蔓。</p><p>花树精灵无法离开樱花树太远，凯特决定带主角进入黑森林清理藤蔓。</p><p>他成为主角的战斗伙伴。</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法：双人战斗</h4></div><p>凯特负责：</p><ul class="bullets"><li>劈开黑藤；</li><li>挡住怪物；</li><li>用船钩拉开道路；</li><li>在主角被包围时救援。</li></ul><p>主角负责：</p><ul class="bullets"><li>激活花树符文；</li><li>引导光线；</li><li>找到隐藏道路；</li><li>在凯特攻击后完成合击。</li></ul><p>两人的配合会逐渐变得流畅。</p><p>这是整个游戏里最幸福的可玩阶段：</p><div class="quote-group"><p>主角不是单独被爱，而是真的在和另一个人一起面对世界。</p></div></div></section></section><section class="vol-section reveal" id="vol4"><div class="vol-head"><span class="num">VOL. 04</span><h2>崩解期</h2><span class="en">PART IV · THE CRACKS</span></div><section class="chapter" id="ch4-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>裂缝开始：缺眼猫摆件</h3></div><p>一个月后，花树精灵送给主角一个精心准备的“回忆礼盒”。</p><p>里面有：</p><ul class="bullets"><li>手写信；</li><li>花纹纸；</li><li>两人的留光片；</li><li>音乐明信片；</li><li>一条星光手链；</li><li>许多被认真保存的小东西。</li></ul><p>主角送给她一个粉色的猫猫摆件，可是没多久掉了一只眼睛。</p><p>这里不要把它写成一个失败的礼物。</p><p>花树精灵一开始真的不介意。</p><p>她把摆件抱在怀里说：</p><div class="quote-group"><p>“少一只眼睛也没关系。”</p><p>“它看起来还是很可爱。”</p></div><p>凯特也看了一眼，说：</p><div class="quote-group"><p>“至少它已经很努力地看着你了……怎么有点像粉色的我”</p></div><p>但从此以后，关系中的小问题开始积累。</p><p>当花树精灵逐渐失望时，她每次看到这个摆件，都会想起：</p><ul class="bullets"><li>主角没有准备好；</li><li>自己准备了很多，而主角似乎没有同样认真；</li><li>自己已经接受了这个缺陷，却好像一直在为关系找理由。</li></ul><p>于是那个缺失的眼睛从“可爱的小缺陷”，变成了她越来越无法忽视的东西。</p><p>注意，这不是花树精灵突然变得刻薄。</p><p>而是：</p><div class="quote-group"><p>当失望积累之后，原本可以被包容的小事，也会变成不断提醒自己受伤的东西。</p></div></section><section class="chapter" id="ch4-2"><div class="ch-head"><span class="ch-no">CH. 02</span><h3>第一次失约：凯特开始动摇</h3></div><p>花树精灵约主角在月台见面。</p><p>她问：</p><div class="quote-group"><p>“你能来吗？”</p></div><p>主角回答：</p><div class="quote-group"><p>“应该可以。”</p></div><p>她很激动、很开心：</p><div class="quote-group"><p>“那你一定一定要来哦！”</p></div><p>可是当天，黑潮封锁了主角所在的区域。</p><p>“可恶！怎么好巧不巧在今天！”</p><p>这是纯幻想世界中的规则：</p><ul class="bullets"><li>黑藤缠住出口；</li><li>月光车停止运行；</li><li>主角无法离开；</li><li>所有通往月台的桥都沉入黑雾。</li></ul><p>玩家可以尝试突破，但这一天无法到达月台。</p><p>黑潮退去后，已是第二天，主角通过“回声纸鹤”解释，但他没有说清楚，只发送了：</p><div class="quote-group"><p>“今天出了点事。”</p><p>“应该过几天就好了。”</p></div><p>花树精灵在月台等了很久。</p><p>凯特看着她，传话给主角，却没有责怪主角，只是说：</p><div class="quote-group"><p>“你应该早点告诉她。”</p></div><p>主角回答：</p><div class="quote-group"><p>“我和她说了，可是已经晚了。”</p><p>“她会生气吗？”</p><p>“我想她会理解我的。”</p></div><p>凯特露出不满：</p><div class="quote-group"><p>“你怎么能替她决定她应该怎么感觉呢。”</p></div><p>凯特眼罩边缘出现一条黑色裂纹。</p></section><section class="chapter" id="ch4-3"><div class="ch-head"><span class="ch-no">CH. 03</span><h3>第一个怪物：独眼猫</h3></div><p>随着主角继续回避：</p><ul class="bullets"><li>夏莉不再主动靠近；</li><li>凯特也不再和主角并肩；</li><li>他只在花树精灵受到危险时出手；</li><li>他不再把眼罩推到额头上；</li><li>他开始只用一只眼睛看主角。</li></ul><p>主角后来在黑森林入口听见花树精灵呼唤自己。</p><p>他明明听到了，却因为害怕面对她的失望而继续向前走。</p><p>凯特冲到两人之间。</p><p>凯特对主角说：</p><div class="quote-group"><p>“她在叫你。”</p></div><p>主角说：</p><div class="quote-group"><p>“我？……没听见。（或许她现在正在生气）”</p></div><p>凯特变了，变得像个怪物。</p><div class="h3">独眼猫的来源</div><p>凯特的变化不是普通意义上的“失去一只眼睛”。</p><p>而是花树精灵那个缺眼猫摆件里的“空洞”被黑色失望填满，并映射到凯特身上。</p><p>凯特的海盗眼罩和那只缺眼摆件融合：</p><ul class="bullets"><li>原来的眼罩变成黑藤；</li><li>一只眼睛被黑暗吞没；</li><li>另一只眼睛变得巨大；</li><li>凯特变成真正的独眼猫。</li></ul><p>成为第一个怪物。</p><div class="h3">独眼猫的核心台词</div><div class="quote-group"><p>“一开始她不在意那只眼睛。”</p><p>“后来她发现，碍眼的根本不是那只眼睛。”</p><p>“是每一次看见它时，她都会想起自己一次次替你找理由。”</p></div></section></section><section class="vol-section reveal" id="vol5"><div class="vol-head"><span class="num">VOL. 05</span><h2>五怪面对期</h2><span class="en">PART V · FIVE MONSTERS</span></div><section class="chapter" id="ch5-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>独眼猫 Boss 关卡</h3></div><div class="place">地点 · 黑森林</div><p>独眼猫守在黑森林入口。</p><p>他不是纯粹攻击主角，而是同时拥有两种状态：</p><div class="h3">守护状态</div><p>他挡在花树精灵的方向前：</p><div class="quote-group"><p>“离她远一点。”</p></div><p>玩家攻击他会被格挡。</p><div class="h3">失望状态</div><p>他的巨大眼睛照向主角。</p><p>眼睛里播放：</p><ul class="bullets"><li>主角没有及时解释；</li><li>花树精灵等待；</li><li>凯特提醒主角；</li><li>主角假装没听见。</li></ul><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法</h4></div><p>玩家需要收集四块海盗徽章：</p><ol class="steps"><li>相遇；</li><li>并肩；</li><li>守护；</li><li>失望。</li></ol><p>前面三块代表凯特和主角曾经建立过的关系。</p><p>第四块代表他们现在的状态。</p><p>玩家不能只收集前三块来证明“我们曾经很好”，也不能只拿第四块来证明“全都是我的错”。</p><p>必须承认四块同时存在。</p><p>最终主角对独眼猫说：</p><div class="quote-group"><p>“你曾经保护过她。”</p><p>“你也曾经保护过我。”</p><p>“但我让你一次次看见她失望。”</p><p>“我不能要求你马上相信我。”</p></div><p>独眼猫没有完全恢复。</p><p>他只是把黑森林入口让开。</p><p>他说：</p><div class="quote-group"><p>“我不会替她决定。”</p><p>“你自己去听她最后想说什么。”</p></div><p>玩家获得第一块：</p></div><div class="h3">花铃碎片：守护</div></section><section class="chapter" id="ch5-2"><div class="ch-head"><span class="ch-no">CH. 02</span><h3>第二个怪物：“等”</h3></div><div class="place">地点 · 月台</div><p>主角重新来到月台寻找花铃碎片。</p><p>月台变成一个永远无法抵达终点的地方。</p><div class="ref-note"><b>美术参考注记 · 仅用于形象沟通</b>形象类似于《守望者》中的罗夏，也有点像《无畏契约》中的零，不过身上的细节会更少，类似虚化的效果。</div><p>“等”会坐在站台的长椅上，不断说：</p><div class="quote-group"><p>“再等等。”</p><p>“她会来的。”</p><p>“下一班就好了。”</p><p>“过几天一切都会恢复。”</p></div><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法</h4></div><p>玩家需要追赶月光车。</p><p>但：</p><ul class="bullets"><li>玩家跑得越快，月台越长，总会回到“等”坐着的地方；</li><li>车门总在玩家到达前关闭；</li><li>玩家越依赖“下一班”，越无法离开；</li><li>只有停下来，才会看见月台旁边真正的道路。</li></ul><p>玩家最终要对“等”说：</p><div class="quote-group"><p>“我懂了……等待不是行动。”</p><p>“我以前把害怕行动，伪装成了耐心。”</p></div><p>“等”缩成一张旧车票。</p><p>获得第二块：</p></div><div class="h3">花铃碎片：时间</div></section><section class="chapter" id="ch5-3"><div class="ch-head"><span class="ch-no">CH. 03</span><h3>第三个怪物：无声树</h3></div><div class="place">地点 · 樱花树</div><p>花树精灵曾经在这里呼唤主角，但主角假装没听见。</p><p>樱花树因此变成无声树。</p><p>它的树枝像巨大的耳朵，却把所有声音全部吞掉，黑色枯萎。</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法</h4></div><p>进入无声树区域后：</p><ul class="bullets"><li>所有对白没有声音；</li><li>角色嘴在动，但玩家只能看见动作；</li><li>花瓣停在空中；</li><li>玩家越向前走，声音越远；</li><li>只有回头，才能听见过去被忽略的声音。</li></ul><p>玩家最终听到花树精灵：</p><div class="quote-group"><p>“你听见了吗？”</p></div><p>主角回答：</p><div class="quote-group"><p>“我听见了。”</p><p>“其实是……我当时选择的没听见。”</p></div><p>无声树开出一朵黑色花，声音恢复。</p><p>获得第三块：</p></div><div class="h3">花铃碎片：声音</div></section><section class="chapter" id="ch5-4"><div class="ch-head"><span class="ch-no">CH. 04</span><h3>第四个怪物：礼盒</h3></div><div class="place">地点 · 粉色森林</div><p>粉色森林原本是主角和花树精灵最初相爱的地方。</p><p>现在它被巨大的礼盒怪物覆盖。</p><p>礼盒怪物像一只张着缎带巨口的礼盒，颜色鲜艳，身体细节由：</p><ul class="bullets"><li>包装纸；</li><li>礼物；</li><li>花束；</li><li>手链；</li><li>明信片；</li><li>没写完的信；</li><li>缎带组成。</li></ul><p>它会不断告诉主角：</p><div class="quote-group"><p>“再送一个。”</p><p>“她就不会失望了。”</p><p>“不用解释。”</p><p>“礼物会替你说。”</p></div><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法</h4></div><p>玩家可以不断收集礼物放入礼盒。</p><p>但礼物越多，怪物越大。</p><p>玩家最后要找到一张完全没有包装的空白信纸，并写下五句话：</p><ol class="steps"><li>我当时确实被黑潮困住了。</li><li>我拿到机会后没有及时解释。</li><li>我很害怕让你失望。</li><li>我听见你叫我，却没有回头。</li><li>我不该让礼物替我说话。</li></ol><p>礼盒怪物打开后，里面是空的。</p><p>获得第四块：</p></div><div class="h3">花铃碎片：诚实</div></section><section class="chapter" id="ch5-5"><div class="ch-head"><span class="ch-no">CH. 05</span><h3>第五个怪物：大狗玩偶</h3></div><div class="place">地点 · 冰岛</div><p>冰岛代表关系已经冷却。</p><p>冰面上冻着：</p><ul class="bullets"><li>花瓣；</li><li>礼物；</li><li>海盗帽；</li><li>旧车票；</li><li>没写完的信。</li></ul><p>冰岛深处有一座简单的“玩偶屋”。</p><p>大狗玩偶原本只是花树精灵曾经喜欢的一件东西。</p><p>主角当时没有钱，也没有真正理解她的暗示，更没有直接问她为什么喜欢。</p><p>梦境把这份没有被理解的期待放大成怪物。</p><p>但实际上他并不是什么可怕的怪物。</p><div class="h3">外形</div><ul class="bullets"><li>巨大的金毛玩偶；</li><li>身上缝着花瓣和冰；</li><li>一只眼睛是纽扣；</li><li>另一只眼睛是黑色空洞；</li><li>动作缓慢，不主动攻击。</li></ul><p>它问：</p><div class="quote-group"><p>“你知道她为什么喜欢我吗？”</p></div><p>主角无法立刻回答。</p><div class="mech"><div class="mech-head"><span class="badge">机制</span><h4>玩法</h4></div><p>玩家需要找回玩偶缺失的三样东西：</p><ul class="bullets"><li>金色布料；</li><li>一枚纽扣；</li><li>一句真正的问题。</li></ul><p>最后玩家必须说：</p><div class="quote-group"><p>“我以前只想着要不要买给她。”</p><p>“但我没有问过她为什么喜欢。”</p><p>“我总是在猜，却很少直接问。”</p></div><p>大狗玩偶不再敌对。</p><p>获得第五块：</p></div><div class="h3">花铃碎片：理解</div></section></section><section class="vol-section reveal" id="vol6"><div class="vol-head"><span class="num">VOL. 06</span><h2>海底与结局</h2><span class="en">PART VI · UNDERSEA &amp; ENDING</span></div><section class="chapter" id="ch6-1"><div class="ch-head"><span class="ch-no">CH. 01</span><h3>神秘怪兽</h3></div><div class="place">地点 · 海底</div><p>五块花铃碎片组合后，花铃仍然没有响。</p><p>因为还缺少最后一样东西：</p><div class="quote-group"><p>主角愿意接受自己不可能改变过去。</p></div><p>冰岛融化一角，主角沉入海底。</p><p>只有一片很深的黑水。</p><p>远处出现巨大的黑色影子。</p><p>它就是神秘怪兽。</p><p>主角靠近后，它仍不出现。</p><p>它没有攻击主角，只是守着最后的花铃核心。</p><p>它说：</p><div class="quote-group"><p>“你一直害怕自己会让所有人失望。”</p><p>“所以你每次都想立刻补救。”</p><p>“可是补救不等于理解。”</p><p>“道歉也不一定能让对方留下。”</p></div><p>主角回答：</p><div class="quote-group"><p>“我知道她可能不会回来。”</p><p>“但我还是想承认，我真的做错过。”</p></div><p>黑影消失，让开道路。</p><p>花铃终于完整。</p><p>获得最后一个核心：</p><div class="h3">花铃：接受</div></section><section class="chapter" id="ch6-2"><div class="ch-head"><span class="ch-no">CH. 02</span><h3>最终结局：花树开放，但不是复合</h3></div><p>主角带着完整的花铃和花晶，回到樱花树。</p><p>花树精灵没有被怪物囚禁。</p><p>她一直在花树下，等待主角真正理解之后再见面。</p><p>主角摇响花铃。</p><p>樱花树开放。</p><p>花树精灵出现。</p><p>但是有一团暖色的光从她身后漫开，一片片金箔似的光屑渐渐把夏莉和花树一起围进远处，象征她已经拥有了不属于主角的生活。</p><p>在光屑合拢之前，她对主角说：</p><div class="quote-group"><p>“你终于听见了。”</p></div><p>主角回答：</p><div class="quote-group"><p>“我听见了。”</p><p>“我以前总想把事情变回原来的样子。”</p><p>“但我现在知道，原来的样子已经回不来了。”</p></div><p>花树精灵问：</p><div class="quote-group"><p>“那你还要找我吗？”</p></div><p>主角：</p><div class="quote-group"><p>“不找了，或许我再也找不到你了。”</p><p>“但我不会假装我们没有发生过。”</p></div><p>她说：</p><div class="quote-group"><p>“那就够了。”</p></div><p>凯特在花树旁重新出现，注视着夏莉和主角。</p><p>他仍然保留一只眼睛的缺陷，但已经不再是怪物。</p><p>他把海盗眼罩摘下来，放在花树根部。</p><p>但他并没有重新长出被吞掉的眼睛。</p><p>这很重要：</p><div class="quote-group"><p>故事不是把所有损伤都修复成原样，而是接受它们曾经发生过。</p></div><p>花树精灵和凯特一起离开。</p><p>主角没有追上去。</p></section></section><section class="vol-section reveal" id="vol7"><div class="vol-head"><span class="num">VOL. 07</span><h2>最终闭环</h2><span class="en">APPENDIX · CLOSURE</span></div><div class="h3">叙事闭环</div><div class="flow"><div class="node">主角因为被喜欢而靠近</div><div class="node">在月台学会等待和相处</div><div class="node">在樱花树下正式告白</div><div class="node">凯特认可他并肩战斗</div><div class="node">主角收到精心准备的礼物</div><div class="node">缺眼猫摆件被一开始包容</div><div class="node">失约、沉默、回避不断积累</div><div class="node">凯特因花树精灵失望而黑化</div><div class="node">独眼猫成为第一个怪物</div><div class="node">主角依次面对等待、失语、补偿和未理解的期待</div><div class="node">神秘黑影揭开主角最终的恐惧</div><div class="node">花铃完整，樱花树开放</div><div class="node">花树精灵离开，主角接受关系结束</div></div><div class="h3">核心玩法闭环</div><div class="flow"><div class="node">每个区域都遵循相同但不断变化的循环：</div><div class="node">探索记忆区域</div><div class="node">发现一段被主角扭曲的记忆</div><div class="node">触发对应怪物</div><div class="node">用该段关系对应的玩法面对怪物</div><div class="node">承认一个具体事实</div><div class="node">怪物改变形态，而非被杀死</div><div class="node">获得一块花铃碎片</div><div class="node">花晶指向下一个地点</div></div><div class="h3" id="mechanism-table">五只怪物对应的玩法</div><div class="tbl-wrap"><table><thead><tr><th>怪物</th><th>主题</th><th>玩法</th></tr></thead><tbody><tr><td>独眼猫</td><td>花树精灵的失望和保镖的失信</td><td>双人战斗、收集四块关系徽章</td></tr><tr><td>“等”</td><td>把拖延当成希望</td><td>追逐月光车，最终必须停下来</td></tr><tr><td>无声树</td><td>假装没听见</td><td>回头聆听，恢复被吞掉的声音</td></tr><tr><td>礼盒</td><td>用礼物代替沟通</td><td>停止收集礼物，写出完整事实</td></tr><tr><td>大狗玩偶</td><td>没有理解对方的愿望</td><td>找回玩偶部件，并真正提出问题</td></tr></tbody></table></div><p>核心是：</p><div class="quote-group"><p>每打败一只怪物，主角就少逃避一件具体的事。</p></div><p>最后花树开放，不代表初恋回来，而代表主角终于可以完整地看见这段关系：</p><ul class="bullets"><li>看见最初的幸福；</li><li>看见自己的笨拙；</li><li>看见对方的努力；</li><li>看见对方的失望；</li><li>看见自己确实做错过；</li><li>也看见自己不需要永远以坏人的身份活下去。</li></ul><div class="notes"><div class="nt">设定备注 / NOTES</div><ul class="bullets"><li>夏莉是初恋的核心化身；</li><li>凯特是夏莉的保镖；</li><li>主角送给花树精灵的，是一个缺了一只眼睛的粉色猫摆件；</li><li>花树精灵一开始并不在意这个缺陷；</li><li>后来随着主角一次次失约、回避和用礼物代替沟通，这个缺眼的猫摆件逐渐变成她眼中的“碍眼之物”；</li><li>这个被积累的失望污染了凯特，使他黑化成第一个怪物“独眼猫”；</li><li>后续保留“等”“无声树”“礼盒”“大狗玩偶”；</li><li>全部发生在纯幻想世界中，有部分夸张成分，不出现现实原型的学校、地铁、手机、家长、演出等元素，如有雷同纯属巧合；</li><li>没有其他伙伴 NPC。</li></ul></div></section>
+  <footer><span>再见夏莉 · 游戏策划案</span><span>课题项目提案 · 评审用网页</span></footer>
+</main>
+</div>
+<div class="tools">
+  <button title="回到顶部" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <button title="打印 / 导出 PDF" onclick="print()">⎙</button>
+</div>
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';},{passive:true});
+const links=[...document.querySelectorAll('nav a')];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+}})},{rootMargin:'-8% 0px -82% 0px'});
+document.querySelectorAll('.vol-section,.chapter,.mech').forEach(el=>obs.observe(el));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),
+  {threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body></html>
